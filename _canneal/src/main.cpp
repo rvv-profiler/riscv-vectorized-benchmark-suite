@@ -62,6 +62,10 @@
 #include "netlist.h"
 #include "rng.h"
 
+#ifdef USE_RISCV_VECTOR
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
+
 using namespace std;
 
 void* entry_pt(void*);
@@ -150,6 +154,10 @@ int main (int argc, char * const argv[]) {
 //#endif
 
 
+#ifdef USE_RISCV_VECTOR
+	rave_begin_region("KERNEL");
+#endif
+
 #ifdef ENABLE_THREADS
 	std::vector<pthread_t> threads(num_threads);
 	void* thread_in = static_cast<void*>(&a_thread);
@@ -161,6 +169,10 @@ int main (int argc, char * const argv[]) {
 	}
 #else
 	a_thread.Run();
+#endif
+
+#ifdef USE_RISCV_VECTOR
+	rave_end_region("KERNEL");
 #endif
 
 

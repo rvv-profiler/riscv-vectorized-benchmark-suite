@@ -21,6 +21,7 @@
 #ifdef USE_RISCV_VECTOR
 #include <riscv_vector.h>
 #include "../../common/vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 #include "../../common/riscv_util.h"
@@ -942,7 +943,9 @@ int main(int argc, char * argv[]){
 
     #ifdef USE_RISCV_VECTOR
      //call particle filter
+    rave_begin_region("KERNEL");
     particleFilter_vector(I, IszX, IszY, Nfr, seed, Nparticles);
+    rave_end_region("KERNEL");
     #else
     //call particle filter
     particleFilter(I, IszX, IszY, Nfr, seed, Nparticles);

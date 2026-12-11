@@ -33,6 +33,9 @@
 #include "./util/num/num.h"				// (in path specified here)
 
 #include "../common/riscv_util.h"
+#ifdef USE_RISCV_VECTOR
+#include "../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
 //======================================================================================================================================================150
 //	MAIN FUNCTION HEADER
 //======================================================================================================================================================150
@@ -318,12 +321,18 @@ main(	int argc,
     //instr1 = get_inst_count();
     //cycles1 = get_cycles_count();
 
+#ifdef USE_RISCV_VECTOR
+	rave_begin_region("KERNEL");
+#endif
 	kernel_cpu(	par_cpu,
 				dim_cpu,
 				box_cpu,
 				rv_cpu,
 				qv_cpu,
 				fv_cpu);
+#ifdef USE_RISCV_VECTOR
+	rave_end_region("KERNEL");
+#endif
 
 	// End instruction and cycles count of the region of interest
     //instr2 = get_inst_count();

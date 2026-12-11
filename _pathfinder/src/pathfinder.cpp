@@ -22,6 +22,7 @@ using namespace std;
 #ifdef USE_RISCV_VECTOR
 #include <riscv_vector.h>
 #include "vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 /************************************************************************/
@@ -182,6 +183,7 @@ void run_vector()
     long long start = get_time();
     printf("NUMBER OF RUNS: %d\n",NUM_RUNS);
 
+    rave_begin_region("KERNEL");
     for (int j=0; j<NUM_RUNS; j++) {
         for (int x = 0; x < cols; x++){
             result[x] = wall[x];
@@ -217,6 +219,7 @@ void run_vector()
             }
         }
     }
+    rave_end_region("KERNEL");
     long long end = get_time();
     printf("TIME TO FIND THE SMALLEST PATH: %f\n", elapsed_time(start, end));
 

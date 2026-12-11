@@ -27,6 +27,7 @@
 #ifdef USE_RISCV_VECTOR
 #include <riscv_vector.h>
 #include "../../common/vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 #ifdef ENABLE_PARSEC_HOOKS
@@ -636,6 +637,10 @@ int main (int argc, char **argv)
     __parsec_roi_begin();
 #endif
 
+#ifdef USE_RISCV_VECTOR
+    rave_begin_region("KERNEL");
+#endif
+
 #ifdef ENABLE_THREADS
 #ifdef WIN32
     HANDLE *threads;
@@ -681,6 +686,10 @@ int main (int argc, char **argv)
 #endif //ENABLE_TBB
 #endif //ENABLE_OPENMP
 #endif //ENABLE_THREADS
+
+#ifdef USE_RISCV_VECTOR
+    rave_end_region("KERNEL");
+#endif
 
 #ifdef ENABLE_PARSEC_HOOKS
     __parsec_roi_end();

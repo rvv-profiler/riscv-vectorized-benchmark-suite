@@ -9,6 +9,9 @@
 #include <stdbool.h>
 
 #include "../../common/riscv_util.h"
+#ifdef USE_RISCV_VECTOR
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
 
 #define DATA_TYPE 
 typedef double data_t;
@@ -73,7 +76,9 @@ int main (int argc, char **argv)
 
 #ifdef USE_RISCV_VECTOR
 
+    rave_begin_region("KERNEL");
     matrixmul_intrinsics(M1, M2, result, N, M, K);
+    rave_end_region("KERNEL");
     printf("matrixmul_intrinsics done\n");
     
     end = get_time();

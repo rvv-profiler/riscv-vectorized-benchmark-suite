@@ -26,6 +26,7 @@
 
 #ifdef USE_RISCV_VECTOR
 #include "../../common/vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 #include "../../common/riscv_util.h"
@@ -2086,7 +2087,13 @@ int main(int argc, char **argv)
     //cycles1 = get_cycles_count();
 //#endif
 
+#ifdef USE_RISCV_VECTOR
+  rave_begin_region("KERNEL");
+#endif
   streamCluster(stream, kmin, kmax, dim, chunksize, clustersize, outfilename );
+#ifdef USE_RISCV_VECTOR
+  rave_end_region("KERNEL");
+#endif
 
 //#ifdef USE_RISCV_VECTOR
     // End instruction and cycles count of the region of interest

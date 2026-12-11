@@ -26,6 +26,9 @@
 #include <math.h>
 #include <stdint.h>
 #include "../../common/riscv_util.h"
+#ifdef USE_RISCV_VECTOR
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
 #define TOLERANCE 1e-6
 
 void spmv_intrinsics(const size_t nrows, double *a, uint64_t *ia, uint64_t *ja, double *x, double *y); 
@@ -119,7 +122,9 @@ int main(int argc, char *argv[]){
 
 #ifdef USE_RISCV_VECTOR
     start = get_time();
+    rave_begin_region("KERNEL");
     spmv_intrinsics(M, a, ia, ja, x, y);
+    rave_end_region("KERNEL");
     end = get_time();
     printf("spmv_intrinsics time: %f\n", elapsed_time(start, end));
 #else // !USE_RISCV_VECTOR

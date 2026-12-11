@@ -12,6 +12,7 @@
 #ifdef USE_RISCV_VECTOR
 #include <riscv_vector.h>
 #include "../../common/vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 #ifndef USE_RISCV_VECTOR
@@ -28,6 +29,7 @@ void axpy_serial(double a, double *dx, double *dy, int n) {
 void axpy_vector(double a, double *dx, double *dy, int n) {
   int i;
 
+  rave_begin_region("KERNEL");
   long gvl = _MMR_VSETVL_E64M1(n);
   
   for (i = 0; i < n;) {
@@ -39,6 +41,7 @@ void axpy_vector(double a, double *dx, double *dy, int n) {
 
     i += gvl;
   }
+  rave_end_region("KERNEL");
 }
 
 #endif

@@ -28,6 +28,7 @@
 
 #ifdef USE_RISCV_VECTOR
 #include "../../common/vector_defines.h"
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
 #endif
 
 using namespace std;
@@ -118,11 +119,13 @@ void kernel_jacobi_2d(int tsteps,int n, DATA_TYPE **A,DATA_TYPE **B)
          A[i][j] = (0.2) * (B[i][j] + B[i][j-1] + B[i][1+j] + B[1+i][j] + B[i-1][j]);
     }
 #else
+    rave_begin_region("KERNEL");
     for (t = 0; t < tsteps; t++)
     {
       kernel_jacobi_2d_vector(tsteps,n, A,B);
       kernel_jacobi_2d_vector(tsteps,n, B,A);
     }
+    rave_end_region("KERNEL");
 #endif
 }
 

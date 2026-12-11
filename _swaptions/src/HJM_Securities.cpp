@@ -14,6 +14,9 @@
 // #include <sys/time.h>
 
 #include "../../common/riscv_util.h"
+#ifdef USE_RISCV_VECTOR
+#include "../../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
 
 #include "nr_routines.h"
 #include "HJM.h"
@@ -318,6 +321,10 @@ int main(int argc, char *argv[])
     //cycles1 = get_cycles_count();
 //#endif
 
+#ifdef USE_RISCV_VECTOR
+	rave_begin_region("KERNEL");
+#endif
+
 #ifdef ENABLE_THREADS
 
 #ifdef TBB_VERSION
@@ -342,6 +349,10 @@ int main(int argc, char *argv[])
 	int threadID=0;
 	worker(&threadID);
 #endif //ENABLE_THREADS
+
+#ifdef USE_RISCV_VECTOR
+	rave_end_region("KERNEL");
+#endif
 
 //#ifdef USE_RISCV_VECTOR
     // End instruction and cycles count of the region of interest

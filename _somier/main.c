@@ -17,6 +17,9 @@
 #include "timer.h"
 
 #include "../common/riscv_util.h"
+#ifdef USE_RISCV_VECTOR
+#include "../../rave-ext/build/interfaces/rave_user_events.h"
+#endif
 
 double Xcenter[3];
 
@@ -71,6 +74,10 @@ int main(int argc, char *argv[])
 
 START_TIME();
 
+#ifdef USE_RISCV_VECTOR
+   rave_begin_region("KERNEL");
+#endif
+
 // Start instruction and cycles count of the region of interest
 //unsigned long cycles1, cycles2, instr2, instr1;
 //instr1 = get_inst_count();
@@ -112,6 +119,10 @@ START_TIME();
 // Instruction and cycles count of the region of interest
 //printf("-CSR   NUMBER OF EXEC CYCLES :%lu\n", cycles2 - cycles1);
 //printf("-CSR   NUMBER OF INSTRUCTIONS EXECUTED :%lu\n", instr2 - instr1);
+
+#ifdef USE_RISCV_VECTOR
+   rave_end_region("KERNEL");
+#endif
 
 STOP_TIME();
 #ifdef SEQ
